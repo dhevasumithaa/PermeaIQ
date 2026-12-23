@@ -2,3 +2,5 @@
 *.json text eol=lf
 *.ipynb text eol=lf
 *.joblib binary
+# Preserve exact bytes of exported ML deployment artifacts
+deploy/artifacts/** -text
