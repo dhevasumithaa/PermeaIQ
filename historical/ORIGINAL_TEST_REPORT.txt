@@ -1,0 +1,12 @@
+PAMPA notebook package — actual validation performed
+===================================================
+PASS: All 17 notebooks validated with nbformat and all code cells compiled with Python.
+PASS: Shared Python modules compiled.
+PASS: Stage 01 executed on both original CSVs (2,034 primary compounds; 1,385 scaffold groups; 138 independent external rows; four overlaps removed).
+PASS: Stage 03 executed on actual curated compound metadata (no full descriptors necessary for split test).
+Actual partition counts: fit 1220 (830 High, 390 Low/Moderate); probability calibration 136 (92,44); threshold calibration 135 (92,43); conformal calibration 135 (92,43); holdout 408 (277,131). All scaffold groups and exact InChIKeys disjoint between partitions.
+PASS: RDKit-only feature generation on 60 real model-fit compounds and 16 real holdout compounds.
+PASS: Random Forest, XGBoost, CatBoost, LightGBM API fit/predict; feature preprocessing; sigmoid calibration and threshold; conformal p-values; train-only AD fit/apply; joblib serialization/reload; all-model evaluation; single compound screening and invalid-SMILES rejection.
+The small smoke test reused its validation data for calibration to exercise function APIs only. It did not produce scientific validation metrics. No test artifacts or model scores are shipped.
+NOT RUN: full Mordred descriptor computation, actual Boruta, full nested CV and Optuna trials, full SHAP, UMAP, AFT regression, Streamlit UI, independently labelled external evaluation. Mordred, Boruta and UMAP are absent from the authoring environment. Proposed package constraints have not been installed as a complete environment here.
+The new pipeline intentionally changes the original split, selection, calibration and AD methodology; old results cannot be reused. No claims about improved predictive scores or publication novelty are made.

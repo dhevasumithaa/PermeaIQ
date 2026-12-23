@@ -1,0 +1,3 @@
+# PubChem update — already integrated in this fresh-start package
+
+No patching is required. Use README.md and run all cells in Stages 01–16 in order (Stage 00 skip installation cell if already installed in the selected environment). The raw AID CSV is the only external input. `data/external_validation.csv` is deliberately absent until Stage 01 generates it. Expected counts: 89 labelled (68/21), 71 curated independent (53/18). See README for provenance and exclusions. Previous selective-cell instructions apply only to an existing Stage 08 run, not this fresh start. No config label edits are needed. External regression is not added; Stage 14 remains mandatory.

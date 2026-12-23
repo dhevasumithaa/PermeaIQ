@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+outputs/
+*.joblib
+catboost_info/
+data/screening.csv
+data/ph74_properties.csv
+.env
+.env.*
+!.env.example
+frontend/node_modules/
+frontend/dist/
+.pytest_cache/
+deploy/artifacts/
+deploy/requirements-inference.txt
+data/

@@ -1,0 +1,17 @@
+Stage_00_Setup.ipynb: Environment setup
+Stage_01_Data_Audit_Curation.ipynb: Dataset audit and molecular curation
+Stage_02_Molecular_Features.ipynb: Molecular descriptor and fingerprint generation
+Stage_03_Scaffold_Splits.ipynb: Locked holdout and calibration splits
+Stage_04_Baseline_Ablation.ipynb: Baseline, feature and imbalance experiments
+Stage_05_Nested_Optuna.ipynb: Nested scaffold cross-validation and Optuna
+Stage_06_Calibration_Conformal.ipynb: Probability calibration, thresholds and conformal prediction
+Stage_07_Applicability_Domain.ipynb: Applicability domain development
+Stage_08_Internal_Holdout.ipynb: Independent internal holdout evaluation
+Stage_09_External_Validation.ipynb: Independent external validation
+Stage_10_SHAP_Interpretation.ipynb: Global and local SHAP interpretation
+Stage_11_Chemical_Error_Analysis.ipynb: Chemical subgroups, cliffs and matched molecular pairs
+Stage_12_Statistics_Learning_Curves.ipynb: Statistical validation and learning curves
+Stage_13_Chemical_Space.ipynb: Chemical-space visualization
+Stage_14_Required_Regression.ipynb: Optional quantitative permeability regression
+Stage_15_Screening_Deployment.ipynb: Virtual screening and local application
+Stage_16_Report_Reproducibility.ipynb: Reproducibility and final report tables

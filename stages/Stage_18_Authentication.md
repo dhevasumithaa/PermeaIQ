@@ -1,0 +1,5 @@
+# Stage 18 — Authentication configuration
+1. In Supabase Authentication → Providers, enable Email. Keep email confirmation enabled. Under URL Configuration set Site URL to `http://localhost:5173` for now and add this exact URL as an allowed redirect. Later replace Site URL with your Vercel URL and add it as an allowed redirect.
+2. In VS Code, copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env.local` (PowerShell: `Copy-Item backend/.env.example backend/.env` and `Copy-Item frontend/.env.example frontend/.env.local`). Replace the placeholder URL and publishable key in both. Keep backend FRONTEND_ORIGINS and frontend VITE_API_URL as supplied for local work.
+3. Supabase Auth handles passwords; the React frontend uses its client library, FastAPI validates the access token via Supabase, and SQL RLS limits rows by auth.uid(). No passwords are stored by your app.
+4. During integration, create and confirm two test accounts using emails you control. If confirmation emails fail, check Supabase email delivery settings; production use needs suitable SMTP and rate limits. Do not disable RLS to solve an authentication problem.
