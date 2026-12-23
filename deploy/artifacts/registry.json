@@ -1,0 +1,57 @@
+{
+  "models": [
+    "RF",
+    "XGB",
+    "CAT",
+    "LGB"
+  ],
+  "selected": "LGB",
+  "configs": {
+    "RF": {
+      "representation": "hybrid",
+      "balance": "none",
+      "params": {
+        "max_depth": 17,
+        "min_samples_leaf": 6,
+        "max_features": 0.5
+      },
+      "inner_AUROC": 0.7196639375184942,
+      "selection_method": "Boruta_confirmed"
+    },
+    "XGB": {
+      "representation": "hybrid",
+      "balance": "none",
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.058677967272010446,
+        "subsample": 0.7474428390165015,
+        "colsample_bytree": 0.7036125349902486
+      },
+      "inner_AUROC": 0.7305057878106601,
+      "selection_method": "Boruta_confirmed"
+    },
+    "CAT": {
+      "representation": "hybrid",
+      "balance": "none",
+      "params": {
+        "depth": 8,
+        "learning_rate": 0.09227265963684177,
+        "l2_leaf_reg": 4.268689902312657
+      },
+      "inner_AUROC": 0.7335063741103789,
+      "selection_method": "Boruta_confirmed"
+    },
+    "LGB": {
+      "representation": "hybrid",
+      "balance": "weight",
+      "params": {
+        "max_depth": 10,
+        "num_leaves": 35,
+        "learning_rate": 0.031627876163192466,
+        "min_child_samples": 38
+      },
+      "inner_AUROC": 0.7143663210968202,
+      "selection_method": "Boruta_confirmed"
+    }
+  }
+}

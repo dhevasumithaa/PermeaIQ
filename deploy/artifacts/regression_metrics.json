@@ -1,0 +1,22 @@
+{
+  "fit_n": 1148,
+  "fit_exact_n": 858,
+  "holdout_n": 465,
+  "holdout_exact_n": 357,
+  "holdout_censored_n": 108,
+  "AFT_exact": {
+    "n": 357,
+    "MAE_log10": 0.6413871639270449,
+    "RMSE_log10": 0.8677384723942426,
+    "Spearman": 0.4695052243446974
+  },
+  "RF_exact": {
+    "n": 357,
+    "MAE_log10": 0.7027254230112918,
+    "RMSE_log10": 0.8483943257448887,
+    "Spearman": 0.4374207390050762
+  },
+  "AFT_censored_point_below_bound_fraction": 0.75,
+  "AFT_holdout_likelihood": "[0]\teval-aft-nloglik:6.12562815878178313",
+  "external_regression": "Unavailable: external CSV has binary labels only"
+}

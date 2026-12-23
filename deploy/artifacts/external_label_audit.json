@@ -1,0 +1,25 @@
+{
+  "encoding": "high_is_0",
+  "evidence": "PubChem AID 624339 CSV RESULT_DESCR and RESULT_UNIT: measured PAMPA at pH 7.4 in 10^-6 cm/s; labels derived from primary assay cutoff (>100 high=0; <=100 low/moderate=1), respecting qualifiers. PubChem activity labels ignored.",
+  "source": "https://pubchem.ncbi.nlm.nih.gov/bioassay/624339",
+  "raw_file": "AID_624339_datatable.csv",
+  "raw_sha256": "989fafe7a645c396d8f8000093762c76df7b158e31e5fb93cdbefa10c61426d5",
+  "processed_sha256": "442ee1b95f25657fcab659e80f9903f9a13730443fc5ad7fa9c233b9590a4cf8",
+  "curated_sha256": "dc8b5685b0a932fab448b81dc15a67bac6d78d65477b51bf9f882ba9a939d81a",
+  "primary_sha256": "d5f4dad829f4a2972aa9a08a8cfbb74618d4ad7e9d5600b0e5c1f2df6fd381e6",
+  "primary_curated_sha256": "ca341da72f961b3fd9dc03594b416549714a1a76d4bacfc9171b6588c02f6cdc",
+  "policy": "Exclude 20% ACN treated compounds; remove full primary connectivity overlap; no tuning on external data.",
+  "raw_assay_rows": 89,
+  "labeled_rows": 89,
+  "unassignable_rows": 0,
+  "excluded_ACN": 7,
+  "invalid_structures": 0,
+  "overlap_removed": 11,
+  "external_n": 71,
+  "class_counts": {
+    "0": 53,
+    "1": 18
+  },
+  "external_features_sha256": "bc45bf00b4368d46248c925bcc61921ba98c5403dbd00f3ef24e1fcc4dd138f8",
+  "metrics_sha256": "289d694b18698196b9f0441d5fca76a51312afe26588bea869ecc384de111755"
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).with_name('.env'))
 import os,logging,json
-from uuid import UUID
+from uuid import UUID, uuid4
 from typing import Annotated
 from fastapi import FastAPI,Depends,HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,6 +19,7 @@ class Request(BaseModel):
     save:bool=False
 class Batch(BaseModel):
     smiles:list[Annotated[str,Field(min_length=1,max_length=2000)]]=Field(min_length=1,max_length=10)
+    save:bool=False
 
 @app.get('/health')
 def health():
@@ -47,9 +48,36 @@ def predict(req:Request,user=Depends(current_user)):
 @app.post('/batch')
 def batch(req:Batch,user=Depends(current_user)):
     rows=[]
+    batch_id=str(uuid4()) if req.save else None
+    pending=[]
     for i,s in enumerate(req.smiles):
-        try: r=compute(s); r.pop('image',None); rows.append({'row':i+1,'input':s,**r})
-        except HTTPException as e: rows.append({'row':i+1,'input':s[:2000],'error':e.detail})
+        try:
+            r=compute(s)
+            r.pop('image',None)
+            row={'row':i+1,'input':s,**r}
+            rows.append(row)
+            if req.save:
+                row.update(batch_id=batch_id,batch_size=len(req.smiles))
+                record_id=str(uuid4())
+                pending.append((row,{'id':record_id,'user_id':user['id'],
+                    'smiles':r['smiles'],'inchikey':r['inchikey'],
+                    'model_version':r['version'],'result':dict(row)}))
+        except HTTPException as e:
+            rows.append({'row':i+1,'input':s[:2000],'error':e.detail})
+    if pending:
+        # Insert only successful predictions, once, under the caller's JWT/RLS.
+        # Explicit UUIDs let us match the returned records without relying on order.
+        try:
+            inserted=db(user,'POST',data=[record for _,record in pending])
+            confirmed={record['id'] for record in inserted}
+        except HTTPException:
+            confirmed=set()
+        for row,record in pending:
+            row['saved']=record['id'] in confirmed
+            if row['saved']:
+                row['saved_id']=record['id']
+            else:
+                row['save_warning']='Prediction completed but history save could not be confirmed. Check History before retrying.'
     return rows
 @app.get('/history')
 def history(user=Depends(current_user)):
